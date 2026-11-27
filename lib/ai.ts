@@ -8,6 +8,7 @@ import OpenAI from "openai";
  *  - No caching     → the full prompt is re-sent every time
  *  - No memory      → every call starts from scratch
  *  - Text only      → no structured output, no UI
+ *  - Thinking OFF   → LLM_REASONING_EFFORT=off (try low → max and watch 🧠 in the dev panel)
  *
  * Watch the dev panel (bottom of the page) while you improve it.
  */
@@ -21,6 +22,7 @@ export type AiUsage = {
   inputTokens: number;
   cachedTokens: number;
   outputTokens: number;
+  reasoningTokens: number; // "thinking" tokens: 0 while thinking is off
   costUsd: number | null;
   steps: number; // becomes > 1 once you add tool calling
 };
@@ -67,6 +69,7 @@ export async function ask(
           { role: "system", content: system },
           { role: "user", content: user },
         ],
+        ...reasoningParams(),
       });
       const latencyMs = Date.now() - started;
       const u = res.usage as
@@ -83,6 +86,7 @@ export async function ask(
           inputTokens: u?.prompt_tokens ?? 0,
           cachedTokens: u?.prompt_tokens_details?.cached_tokens ?? 0,
           outputTokens: u?.completion_tokens ?? 0,
+          reasoningTokens: u?.completion_tokens_details?.reasoning_tokens ?? 0,
           costUsd: typeof u?.cost === "number" ? u.cost : null,
           steps: 1,
         },
@@ -93,6 +97,15 @@ export async function ask(
     }
   }
   throw lastError;
+}
+
+/**
+ * Thinking / reasoning. Set LLM_REASONING_EFFORT to off | low | medium | high | xhigh | max.
+ * More thinking = smarter on hard problems, but slower and more tokens.
+ */
+export function reasoningParams(): Record<string, unknown> {
+  const effort = process.env.LLM_REASONING_EFFORT?.trim();
+  return effort ? { reasoning_effort: effort } : {};
 }
 
 function providerLabel(p: Provider) {

@@ -13,6 +13,7 @@ Open [`lib/ai.ts`](lib/ai.ts). The AI helper has:
 - **No caching**: the full prompt is re-sent every time
 - **No memory**: every call starts from scratch
 - **Text only**: no structured output, no UI
+- **Thinking off**: `LLM_REASONING_EFFORT=off`. Try `low` up to `max` and watch 🧠 in the dev panel
 
 Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``). It shows time, tokens, cached tokens, steps and cost for every AI call. When you improve something, the numbers change.
 
@@ -28,7 +29,7 @@ Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``). 
 
 1. Fork this repo
 2. [vercel.com/new](https://vercel.com/new) → import your fork
-3. Add the env vars `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` (from the Lab Hub)
+3. Add the env vars `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_REASONING_EFFORT` (copy the block from the Lab Hub)
 4. **Storage → Create → Neon** → connect it to the project → **Redeploy**
 
 The build migrates and seeds the database automatically.

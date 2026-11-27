@@ -44,6 +44,7 @@ export function DevPanel() {
                 <Stat label="📥 input" value={fmt(last.inputTokens)} />
                 <Stat label="💾 cached" value={fmt(last.cachedTokens)} highlight={last.cachedTokens > 0} />
                 <Stat label="📤 output" value={fmt(last.outputTokens)} />
+                <Stat label="🧠 thinking" value={fmt(last.reasoningTokens ?? 0)} highlight={(last.reasoningTokens ?? 0) > 0} />
                 <Stat label="🔁 steps" value={String(last.steps)} highlight={last.steps > 1} />
                 <Stat label="💰 cost" value={last.costUsd == null ? "—" : `$${last.costUsd.toFixed(5)}`} />
                 <Stat label="🔌" value={`${last.provider} · ${last.model}`} />
@@ -58,6 +59,7 @@ export function DevPanel() {
                       <span>in {fmt(e.inputTokens)}</span>
                       <span>cached {fmt(e.cachedTokens)}</span>
                       <span>out {fmt(e.outputTokens)}</span>
+                      <span>🧠 {fmt(e.reasoningTokens ?? 0)}</span>
                     </div>
                   ))}
                 </div>
