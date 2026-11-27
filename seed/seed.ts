@@ -1,0 +1,45 @@
+/**
+ * Seeds the database ONCE. Safe to run on every deploy (`--if-empty`).
+ * Runs automatically during the Vercel build (see "vercel-build" in package.json).
+ */
+import { config } from "dotenv";
+config({ path: ".env.local" });
+config();
+
+import { eq } from "drizzle-orm";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { getDb, schema } from "../lib/db";
+
+async function main() {
+  const db = getDb();
+  const onlyIfEmpty = process.argv.includes("--if-empty");
+
+  const [seeded] = await db.select().from(schema.meta).where(eq(schema.meta.key, "seeded"));
+  if (seeded && onlyIfEmpty) {
+    console.log("✓ Database already seeded, skipping");
+    return;
+  }
+
+  const notes = JSON.parse(readFileSync(join(process.cwd(), "seed/notes.json"), "utf8")) as {
+    title: string;
+    body: string;
+  }[];
+
+  await db.transaction(async (tx) => {
+    await tx.delete(schema.notes);
+    await tx.insert(schema.notes).values(notes);
+    await tx
+      .insert(schema.meta)
+      .values({ key: "seeded", value: new Date().toISOString() })
+      .onConflictDoUpdate({ target: schema.meta.key, set: { value: new Date().toISOString() } });
+  });
+  console.log(`✓ Seeded ${notes.length} notes`);
+}
+
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error("✗ Seeding failed:", err);
+    process.exit(1);
+  });
