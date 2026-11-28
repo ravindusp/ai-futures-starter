@@ -1,6 +1,6 @@
 /**
  * Seeds the database ONCE. Safe to run on every deploy (`--if-empty`).
- * Runs automatically during the Vercel build (see "vercel-build" in package.json).
+ * Runs automatically when the app starts (see scripts/db-setup.ts).
  */
 import { config } from "dotenv";
 config({ path: ".env.local" });
