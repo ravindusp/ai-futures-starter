@@ -13,7 +13,7 @@ Open [`lib/ai.ts`](lib/ai.ts). The AI helper has:
 - **No caching**: the full prompt is re-sent every time
 - **No memory**: every call starts from scratch
 - **Text only**: no structured output, no UI
-- **Thinking off**: `LLM_REASONING_EFFORT=off`. Try `low` up to `max` and watch 🧠 in the dev panel
+- **Thinking off**: `LLM_REASONING_EFFORT=none`. Try `low` up to `max` and watch 🧠 in the dev panel
 
 Watch the **🧪 dev panel** at the bottom of every page (toggle with `` ` ``). It shows time, tokens, cached tokens, steps and cost for every AI call. When you improve something, the numbers change.
 
